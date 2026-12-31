@@ -16,6 +16,9 @@ from bless.backends.bluezdbus.descriptor import BlessGATTDescriptorBlueZDBus
 from bless.backends.bluezdbus.dbus.application import (  # type: ignore
     BlueZGattApplication,
 )
+from bless.backends.bluezdbus.dbus.auth import (  # type: ignore
+    BlessAuthExternalBlueZDBus,
+)
 from bless.backends.bluezdbus.dbus.characteristic import (  # type: ignore
     BlueZGattCharacteristic,
 )
@@ -67,8 +70,9 @@ class BlessServerBlueZDBus(BaseBlessServer):
         """
         Asyncronous side of init
         """
+        auth = BlessAuthExternalBlueZDBus.from_environment()
         self.bus: MessageBus = await MessageBus(
-            bus_type=BusType.SYSTEM, negotiate_unix_fd=True
+            auth=auth, bus_type=BusType.SYSTEM, negotiate_unix_fd=True
         ).connect()
 
         self.app: BlueZGattApplication = BlueZGattApplication(
