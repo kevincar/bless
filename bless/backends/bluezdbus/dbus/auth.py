@@ -1,8 +1,9 @@
 import os
 
-from typing import Optional
-
-from dbus_next.auth import AuthExternal, Authenticator # type: ignore
+from dbus_next.auth import (  # type: ignore
+    AuthExternal,
+    Authenticator,
+)
 
 
 class BlessAuthExternalBlueZDBus(AuthExternal):
