@@ -2,14 +2,11 @@ import os
 
 from typing import Optional
 
-from dbus_next.auth import AuthExternal  # type: ignore
+from dbus_next.auth import AuthExternal, Authenticator # type: ignore
 
 
 class BlessAuthExternalBlueZDBus(AuthExternal):
-    """
-    The BlueZ DBus implementation of external authentication with a configurable UID.
-
-    """
+    """EXTERNAL D-Bus authentication with a configurable UID."""
 
     def __init__(self, uid: int):
         super().__init__()
@@ -21,12 +18,12 @@ class BlessAuthExternalBlueZDBus(AuthExternal):
         return f"AUTH EXTERNAL {hex_uid}"
 
     @staticmethod
-    def from_environment() -> Optional["BlessAuthExternalBlueZDBus"]:
+    def from_environment() -> Authenticator:
         """Create an authenticator from BLESS_DBUS_AUTH_UID."""
         auth_uid = os.environ.get("BLESS_DBUS_AUTH_UID")
 
         if auth_uid is None:
-            return None
+            return AuthExternal()
 
         if not auth_uid.isascii() or not auth_uid.isdecimal():
             raise ValueError(
